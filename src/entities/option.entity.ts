@@ -1,0 +1,17 @@
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne } from 'typeorm';
+import { Question } from './question.entity.js';
+
+@Entity()
+export class Option {
+  @PrimaryGeneratedColumn('uuid')
+  id: string;
+
+  @Column()
+  text: string;
+
+  @Column({ default: false })
+  isCorrect: boolean;
+
+  @ManyToOne(() => Question, (question) => question.options)
+  question: Question;
+}
