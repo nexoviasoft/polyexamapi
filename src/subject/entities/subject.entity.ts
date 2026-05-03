@@ -20,6 +20,9 @@ export class Subject {
   @Column({ default: true })
   isFree: boolean;
 
+  @Column({ default: false })
+  isPublic: boolean;
+
   @ManyToOne(() => ExamType, (examType) => examType.subjects)
   examType: ExamType;
 

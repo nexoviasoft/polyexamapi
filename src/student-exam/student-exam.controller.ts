@@ -39,6 +39,13 @@ export class StudentExamController {
     return this.studentExamService.getExamResult(studentExamId, req.user.id);
   }
 
+  @Get('session/:studentExamId')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(UserRole.STUDENT)
+  async getSession(@Param('studentExamId') studentExamId: string, @Req() req: any) {
+    return this.studentExamService.getExamSession(studentExamId, req.user.id);
+  }
+
   @Get('leaderboard/:examId')
   async getLeaderboard(@Param('examId') examId: string) {
     return this.studentExamService.getLeaderboard(examId);

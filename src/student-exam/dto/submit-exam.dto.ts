@@ -2,8 +2,8 @@ import { IsUUID, IsNotEmpty, IsInt, Min, IsArray, ValidateNested } from 'class-v
 import { Type } from 'class-transformer';
 
 export class AnswerItemDto {
-  @IsUUID()
   @IsNotEmpty()
+  @Type(() => String)
   questionId: string;
 
   @IsUUID()

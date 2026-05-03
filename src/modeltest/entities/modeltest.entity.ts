@@ -13,6 +13,15 @@ export class ModelTest {
   @Column()
   name: string;
 
+  @Column({ default: 0 })
+  price: number; // in paisa
+
+  @Column({ default: true })
+  isFree: boolean;
+
+  @Column({ default: false })
+  isPublic: boolean;
+
   @ManyToOne(() => ExamType, (examType) => examType.modelTests)
   examType: ExamType;
 
@@ -20,7 +29,7 @@ export class ModelTest {
   candidateType: Candidatetype;
 
   @ManyToOne(() => Subject, (subject) => subject.modelTests, { nullable: true })
-  subject: Subject;
+  subject: Subject | null;
 
   @ManyToOne(() => Teacher, (teacher) => teacher.modelTests)
   teacher: Teacher;

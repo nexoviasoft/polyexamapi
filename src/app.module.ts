@@ -11,7 +11,6 @@ import { PaymentModule } from './payment/payment.module.js';
 import { CandidatetypeModule } from './candidatetype/candidatetype.module';
 import { ExamtypeModule } from './examtype/examtype.module';
 import { SubjectModule } from './subject/subject.module';
-import { ChapterModule } from './chapter/chapter.module';
 import { ModeltestModule } from './modeltest/modeltest.module';
 import { AdminModule } from './admin/admin.module';
 
@@ -32,7 +31,6 @@ import { AdminModule } from './admin/admin.module';
     CandidatetypeModule,
     ExamtypeModule,
     SubjectModule,
-    ChapterModule,
     ModeltestModule,
     AdminModule,
   ],

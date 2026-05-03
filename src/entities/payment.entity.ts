@@ -3,6 +3,7 @@ import { Student } from './student.entity.js';
 import { Exam } from './exam.entity.js';
 import { Teacher } from './teacher.entity.js';
 import { Subject } from '../subject/entities/subject.entity.js';
+import { ModelTest } from '../modeltest/entities/modeltest.entity.js';
 
 export enum PaymentMethod {
   BKASH = 'bkash',
@@ -34,6 +35,9 @@ export class Payment {
   @ManyToOne(() => Subject, { nullable: true })
   subject: Subject;
 
+  @ManyToOne(() => ModelTest, { nullable: true })
+  modelTest: ModelTest;
+
   @ManyToOne(() => Teacher)
   teacher: Teacher;
 
@@ -64,6 +68,9 @@ export class Payment {
 
   @Column()
   platformAmount: number; // in paisa
+
+  @Column('simple-array', { nullable: true })
+  selectedExamIds: string[];
 
   @Column({
     type: 'enum',

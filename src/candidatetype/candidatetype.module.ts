@@ -1,8 +1,11 @@
 import { Module } from '@nestjs/common';
-import { CandidatetypeService } from './candidatetype.service';
-import { CandidatetypeController } from './candidatetype.controller';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { CandidatetypeService } from './candidatetype.service.js';
+import { CandidatetypeController } from './candidatetype.controller.js';
+import { Candidatetype } from './entities/candidatetype.entity.js';
 
 @Module({
+  imports: [TypeOrmModule.forFeature([Candidatetype])],
   controllers: [CandidatetypeController],
   providers: [CandidatetypeService],
 })

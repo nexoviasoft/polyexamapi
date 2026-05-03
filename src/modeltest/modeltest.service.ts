@@ -43,7 +43,7 @@ export class ModeltestService {
       throw new NotFoundException('CandidateType not found');
     }
 
-    let subject = null;
+    let subject: Subject | null = null;
     if (createModeltestDto.subjectId) {
       subject = await this.subjectRepository.findOne({ where: { id: createModeltestDto.subjectId } });
       if (!subject) throw new NotFoundException('Subject not found');
@@ -51,6 +51,9 @@ export class ModeltestService {
 
     const modelTest = this.modelTestRepository.create({
       ...createModeltestDto,
+      isFree: createModeltestDto.isFree ?? true,
+      price: createModeltestDto.isFree ? 0 : createModeltestDto.price || 0,
+      isPublic: createModeltestDto.isPublic ?? false,
       examType,
       candidateType,
       subject,
@@ -80,6 +83,7 @@ export class ModeltestService {
     if (!student) throw new NotFoundException('Student profile not found');
 
     const candidateTypeIds = student.candidateTypes.map(ct => ct.id);
+    console.log('Fetching ModelTests for student:', userId, 'with CandidateTypes:', candidateTypeIds);
 
     if (candidateTypeIds.length === 0) {
       return [];
@@ -91,8 +95,34 @@ export class ModeltestService {
       .leftJoinAndSelect('teacher.user', 'user')
       .leftJoinAndSelect('modelTest.candidateType', 'candidateType')
       .leftJoinAndSelect('modelTest.subject', 'subject')
+      .leftJoinAndSelect('modelTest.exams', 'exams')
       .where('modelTest.candidateType IN (:...candidateTypeIds)', { candidateTypeIds })
+      .andWhere('modelTest.isPublic = :isPublic', { isPublic: true })
       .getMany();
+  }
+
+  async findOneForStudent(id: string, userId: string) {
+    const student = await this.studentRepository.findOne({
+      where: { user: { id: userId } },
+      relations: ['candidateTypes'],
+    });
+    if (!student) throw new NotFoundException('Student profile not found');
+
+    const candidateTypeIds = student.candidateTypes.map((ct) => ct.id);
+    const modelTest = await this.modelTestRepository.findOne({
+      where: { id },
+      relations: ['examType', 'candidateType', 'teacher', 'teacher.user', 'subject', 'exams'],
+    });
+    if (!modelTest) throw new NotFoundException('Model test not found');
+    if (!candidateTypeIds.includes(modelTest.candidateType?.id)) {
+      throw new ForbiddenException('This model test is not available for your candidate type');
+    }
+    if (!modelTest.isPublic) {
+      throw new ForbiddenException('This model test is not public yet');
+    }
+
+    modelTest.exams = (modelTest.exams || []).filter((exam) => exam.status === 'published');
+    return modelTest;
   }
 
   async findOne(id: string, userId: string) {
@@ -143,6 +173,9 @@ export class ModeltestService {
     }
 
     if (updateModeltestDto.name !== undefined) modelTest.name = updateModeltestDto.name;
+    if (updateModeltestDto.price !== undefined) modelTest.price = updateModeltestDto.price;
+    if (updateModeltestDto.isFree !== undefined) modelTest.isFree = updateModeltestDto.isFree;
+    if (updateModeltestDto.isPublic !== undefined) modelTest.isPublic = updateModeltestDto.isPublic;
 
     return this.modelTestRepository.save(modelTest);
   }

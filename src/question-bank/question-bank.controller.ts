@@ -24,7 +24,7 @@ export class QuestionBankController {
 
   @Post()
   @Roles(UserRole.TEACHER)
-  create(@Body() createQuestionBankDto: CreateQuestionBankDto, @Req() req: any) {
+  create(@Body() createQuestionBankDto: any, @Req() req: any) {
     return this.questionBankService.create(createQuestionBankDto, req.user.id);
   }
 

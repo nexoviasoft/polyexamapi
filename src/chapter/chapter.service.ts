@@ -27,12 +27,19 @@ export class ChapterService {
       throw new NotFoundException('Teacher profile not found for this user');
     }
 
-    const subject = await this.subjectRepository.findOne({ where: { id: createChapterDto.subjectId } });
+    const subject = await this.subjectRepository.findOne({
+      where: { id: createChapterDto.subjectId },
+      relations: ['candidateType'],
+    });
     if (!subject) {
       throw new NotFoundException('Subject not found');
     }
 
-    const candidateType = await this.candidateTypeRepository.findOne({ where: { id: createChapterDto.candidateTypeId } });
+    let candidateType: Candidatetype | null = subject.candidateType ?? null;
+    if (createChapterDto.candidateTypeId) {
+      candidateType = await this.candidateTypeRepository.findOne({ where: { id: createChapterDto.candidateTypeId } });
+    }
+
     if (!candidateType) {
       throw new NotFoundException('CandidateType not found');
     }

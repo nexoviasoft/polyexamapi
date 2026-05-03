@@ -45,6 +45,7 @@ export class SubjectService {
       examType,
       candidateType,
       teacher,
+      isPublic: createSubjectDto.isPublic ?? false,
     });
 
     return this.subjectRepository.save(subject);
@@ -70,6 +71,7 @@ export class SubjectService {
     if (!student) throw new NotFoundException('Student profile not found');
 
     const candidateTypeIds = student.candidateTypes.map(ct => ct.id);
+    console.log('Fetching Subjects for student:', userId, 'with CandidateTypes:', candidateTypeIds);
 
     if (candidateTypeIds.length === 0) {
       return [];
@@ -80,8 +82,36 @@ export class SubjectService {
       .leftJoinAndSelect('subject.teacher', 'teacher')
       .leftJoinAndSelect('teacher.user', 'user')
       .leftJoinAndSelect('subject.candidateType', 'candidateType')
+      .leftJoinAndSelect('subject.exams', 'exams')
       .where('subject.candidateType IN (:...candidateTypeIds)', { candidateTypeIds })
+      .andWhere('subject.isPublic = :isPublic', { isPublic: true })
       .getMany();
+  }
+
+  async findOneForStudent(id: string, userId: string) {
+    const student = await this.studentRepository.findOne({
+      where: { user: { id: userId } },
+      relations: ['candidateTypes'],
+    });
+    if (!student) throw new NotFoundException('Student profile not found');
+
+    const candidateTypeIds = student.candidateTypes.map((ct) => ct.id);
+
+    const subject = await this.subjectRepository.findOne({
+      where: { id },
+      relations: ['examType', 'candidateType', 'teacher', 'teacher.user', 'exams'],
+    });
+
+    if (!subject) throw new NotFoundException('Subject not found');
+    if (!candidateTypeIds.includes(subject.candidateType?.id)) {
+      throw new ForbiddenException('This subject is not available for your candidate type');
+    }
+    if (!subject.isPublic) {
+      throw new ForbiddenException('This subject is not public yet');
+    }
+
+    subject.exams = (subject.exams || []).filter((exam) => exam.status === 'published');
+    return subject;
   }
 
   async findOne(id: string, userId: string) {
@@ -124,6 +154,7 @@ export class SubjectService {
     if (updateSubjectDto.name !== undefined) subject.name = updateSubjectDto.name;
     if (updateSubjectDto.price !== undefined) subject.price = updateSubjectDto.price;
     if (updateSubjectDto.isFree !== undefined) subject.isFree = updateSubjectDto.isFree;
+    if (updateSubjectDto.isPublic !== undefined) subject.isPublic = updateSubjectDto.isPublic;
 
     return this.subjectRepository.save(subject);
   }

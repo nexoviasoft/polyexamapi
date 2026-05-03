@@ -6,13 +6,16 @@ import { Injectable } from '@nestjs/common';
 export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor() {
     super({
-      jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+      jwtFromRequest: ExtractJwt.fromExtractors([
+        ExtractJwt.fromAuthHeaderAsBearerToken(),
+        (request: any) => request?.cookies?.accessToken || null,
+      ]),
       ignoreExpiration: false,
       secretOrKey: process.env.JWT_SECRET || 'JWT_SECRET',
     });
   }
 
   async validate(payload: any) {
-    return { sub: payload.sub, role: payload.role };
+    return { id: payload.sub, sub: payload.sub, role: payload.role };
   }
 }

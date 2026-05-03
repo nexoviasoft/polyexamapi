@@ -37,6 +37,9 @@ export class Exam {
   @Column({ default: 0 })
   totalQuestions: number;
 
+  @Column({ default: 20 })
+  durationMinutes: number;
+
   @Column({ nullable: true })
   passMark: number;
 

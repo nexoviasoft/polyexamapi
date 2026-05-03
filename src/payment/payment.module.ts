@@ -9,6 +9,8 @@ import { Teacher } from '../entities/teacher.entity.js';
 import { StudentExam } from '../entities/student-exam.entity.js';
 import { User } from '../entities/user.entity.js';
 import { ExamQuestion } from '../entities/exam-question.entity.js';
+import { Subject } from '../subject/entities/subject.entity.js';
+import { ModelTest } from '../modeltest/entities/modeltest.entity.js';
 import { ManualProvider } from './providers/manual.provider.js';
 
 @Module({
@@ -21,6 +23,8 @@ import { ManualProvider } from './providers/manual.provider.js';
       StudentExam,
       User,
       ExamQuestion,
+      Subject,
+      ModelTest,
     ]),
   ],
   controllers: [PaymentController],

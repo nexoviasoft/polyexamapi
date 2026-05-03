@@ -30,6 +30,12 @@ export class ModeltestController {
     return this.modeltestService.findAllForStudent(req.user.id);
   }
 
+  @Get('student/:id')
+  @Roles(UserRole.STUDENT)
+  findOneForStudent(@Param('id') id: string, @Req() req: any) {
+    return this.modeltestService.findOneForStudent(id, req.user.id);
+  }
+
   @Get(':id')
   @Roles(UserRole.TEACHER)
   findOne(@Param('id') id: string, @Req() req: any) {

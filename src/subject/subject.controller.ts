@@ -30,6 +30,12 @@ export class SubjectController {
     return this.subjectService.findAllForStudent(req.user.id);
   }
 
+  @Get('student/:id')
+  @Roles(UserRole.STUDENT)
+  findOneForStudent(@Param('id') id: string, @Req() req: any) {
+    return this.subjectService.findOneForStudent(id, req.user.id);
+  }
+
   @Get(':id')
   @Roles(UserRole.TEACHER)
   findOne(@Param('id') id: string, @Req() req: any) {

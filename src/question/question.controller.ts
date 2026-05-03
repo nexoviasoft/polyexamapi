@@ -3,6 +3,7 @@ import {
   Get,
   Post,
   Body,
+  Patch,
   Param,
   Delete,
   UseGuards,
@@ -10,6 +11,7 @@ import {
 } from '@nestjs/common';
 import { QuestionService } from './question.service.js';
 import { CreateQuestionDto } from './dto/create-question.dto.js';
+import { UpdateQuestionDto } from './dto/update-question.dto.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
@@ -30,6 +32,12 @@ export class QuestionController {
   @Roles(UserRole.TEACHER)
   findByBank(@Param('bankId') bankId: string, @Req() req: any) {
     return this.questionService.findByBank(bankId, req.user.id);
+  }
+
+  @Patch(':id')
+  @Roles(UserRole.TEACHER)
+  update(@Param('id') id: string, @Body() updateQuestionDto: UpdateQuestionDto, @Req() req: any) {
+    return this.questionService.updateQuestion(id, updateQuestionDto, req.user.id);
   }
 
   @Delete(':id')

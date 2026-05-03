@@ -11,4 +11,12 @@ export class CreateQuestionBankDto {
   @IsBoolean()
   @IsOptional()
   isPublic?: boolean;
+
+  @IsString()
+  @IsOptional()
+  subjectId?: string;
+
+  @IsString()
+  @IsOptional()
+  modelTestId?: string;
 }

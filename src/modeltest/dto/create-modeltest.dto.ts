@@ -1,4 +1,4 @@
-import { IsString, IsNotEmpty, IsUUID, IsOptional } from 'class-validator';
+import { IsString, IsNotEmpty, IsUUID, IsOptional, IsBoolean, IsInt, Min } from 'class-validator';
 
 export class CreateModeltestDto {
   @IsString()
@@ -16,4 +16,17 @@ export class CreateModeltestDto {
   @IsUUID()
   @IsOptional()
   subjectId?: string;
+
+  @IsBoolean()
+  @IsOptional()
+  isFree?: boolean;
+
+  @IsBoolean()
+  @IsOptional()
+  isPublic?: boolean;
+
+  @IsInt()
+  @Min(0)
+  @IsOptional()
+  price?: number;
 }

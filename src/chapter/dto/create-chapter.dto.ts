@@ -1,4 +1,4 @@
-import { IsString, IsNotEmpty, IsUUID } from 'class-validator';
+import { IsString, IsNotEmpty, IsUUID, IsOptional } from 'class-validator';
 
 export class CreateChapterDto {
   @IsString()
@@ -10,6 +10,6 @@ export class CreateChapterDto {
   subjectId: string;
 
   @IsUUID()
-  @IsNotEmpty()
-  candidateTypeId: string;
+  @IsOptional()
+  candidateTypeId?: string;
 }

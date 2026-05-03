@@ -1,4 +1,4 @@
-import { IsString, IsBoolean, IsArray, ValidateNested, IsUUID, IsOptional } from 'class-validator';
+import { IsString, IsBoolean, IsArray, ValidateNested, IsOptional } from 'class-validator';
 import { Type } from 'class-transformer';
 
 class OptionDto {
@@ -13,7 +13,7 @@ export class CreateQuestionDto {
   @IsString()
   text: string;
 
-  @IsUUID()
+  @IsString()
   questionBankId: string;
 
   @IsArray()

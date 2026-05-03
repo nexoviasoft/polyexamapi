@@ -13,6 +13,10 @@ export class CreateSubjectDto {
   @IsOptional()
   isFree?: boolean;
 
+  @IsBoolean()
+  @IsOptional()
+  isPublic?: boolean;
+
   @IsUUID()
   @IsNotEmpty()
   examTypeId: string;

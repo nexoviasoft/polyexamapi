@@ -22,6 +22,9 @@ export class Student {
   @Column({ nullable: true })
   department: string;
 
+  @Column({ nullable: true })
+  photo: string;
+
   @Column({ default: 1 })
   freeExamsRemaining: number;
 

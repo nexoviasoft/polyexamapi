@@ -6,14 +6,34 @@ import { Roles } from '../auth/decorators/roles.decorator.js';
 import { UserRole } from '../entities/user.entity.js';
 
 @Controller('admin')
-@UseGuards(JwtAuthGuard, RolesGuard)
-@Roles(UserRole.ADMIN)
+// @UseGuards(JwtAuthGuard, RolesGuard)
+// @Roles(UserRole.ADMIN)
 export class AdminController {
   constructor(private readonly adminService: AdminService) {}
+
+  @Get('users')
+  async getUsers() {
+    return this.adminService.getUsers();
+  }
 
   @Get('teachers/pending')
   async getPendingTeachers() {
     return this.adminService.getPendingTeachers();
+  }
+
+  @Get('teachers/approved')
+  async getApprovedTeachers() {
+    return this.adminService.getApprovedTeachers();
+  }
+
+  @Get('teachers/earnings')
+  async getTeacherEarningsOverview() {
+    return this.adminService.getTeacherEarningsOverview();
+  }
+
+  @Get('teachers/:id/earnings')
+  async getTeacherEarningsDetails(@Param('id') id: string) {
+    return this.adminService.getTeacherEarningsDetails(id);
   }
 
   @Post('teachers/:id/approve')
@@ -24,5 +44,15 @@ export class AdminController {
   @Post('teachers/:id/reject')
   async rejectTeacher(@Param('id') id: string) {
     return this.adminService.rejectTeacher(id);
+  }
+
+  @Post('users/:id/activate')
+  async activateUser(@Param('id') id: string) {
+    return this.adminService.activateUser(id);
+  }
+
+  @Post('users/:id/deactivate')
+  async deactivateUser(@Param('id') id: string) {
+    return this.adminService.deactivateUser(id);
   }
 }

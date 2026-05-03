@@ -13,6 +13,11 @@ async function bootstrap() {
     }),
   );
 
-  await app.listen(5000);
+  app.enableCors({
+    origin: true,
+    credentials: true,
+  });
+
+  await app.listen(5001);
 }
 bootstrap();

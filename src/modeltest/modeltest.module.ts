@@ -7,9 +7,10 @@ import { ExamType } from '../examtype/entities/examtype.entity.js';
 import { Candidatetype } from '../candidatetype/entities/candidatetype.entity.js';
 import { Subject } from '../subject/entities/subject.entity.js';
 import { Teacher } from '../entities/teacher.entity.js';
+import { Student } from '../entities/student.entity.js';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([ModelTest, ExamType, Candidatetype, Subject, Teacher])],
+  imports: [TypeOrmModule.forFeature([ModelTest, ExamType, Candidatetype, Subject, Teacher, Student])],
   controllers: [ModeltestController],
   providers: [ModeltestService],
   exports: [ModeltestService],
